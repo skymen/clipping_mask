@@ -18,5 +18,10 @@
     "added": "",
     "changed": "Uses Construct's new public scissor API instead of patching the renderer. Known issue: an object with effects between a start and an end mask can break the clipping, until Construct fixes it on their side.",
     "fixed": ""
+  },
+  "2.2.0.0": {
+    "added": "",
+    "changed": "Removed the culling workaround, the last engine-internal access: the addon now uses only the public API. It relies on an always-draw option that Construct doesn't have yet. Until then, a start or end mask outside the screen breaks the clipping.",
+    "fixed": ""
   }
 }

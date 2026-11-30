@@ -1,31 +1,26 @@
-import * as internals from "./internals.js";
-
 export default function (parentClass) {
   return class extends parentClass {
     constructor() {
       super();
       this.isStart = true;
-      this._attached = false;
 
       const properties = this._getInitProperties();
       if (properties) {
         this.isStart = properties[0];
         this.isVisible = properties[1];
       }
-
-      // The internal runtime is captured from the first Sprite constructed,
-      // which may happen after this instance. Tick until it is available.
-      this._setTicking(true);
     }
 
-    _tick() {
-      if (!internals.ready()) return;
-      this._attached = internals.attach(this.uid);
-      this._setTicking(false);
+    // Start and end markers must draw even when offscreen, or the scissor is
+    // never set (content draws unclipped) or never removed (the clip leaks
+    // into everything drawn after). This assumes Construct adds an opt-out of
+    // viewport culling like this one; today the engine never calls it, so a
+    // marker outside the screen still breaks clipping.
+    _isAlwaysDrawn() {
+      return true;
     }
 
     _draw(renderer) {
-      if (!this._attached) return;
       if (this.isStart) {
         const x = this.x;
         const y = this.y;
